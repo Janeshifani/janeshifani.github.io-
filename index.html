@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jane Shifani | Accounting & Finance Portfolio</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f5f5f3;
+      --bg-info: #e6f1fb;
+      --text-primary: #1a1a18;
+      --text-secondary: #5f5e5a;
+      --text-tertiary: #888780;
+      --text-info: #185fa5;
+      --border: rgba(26,26,24,0.15);
+      --border-md: rgba(26,26,24,0.25);
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1c1a;
+        --bg-secondary: #2a2a28;
+        --bg-info: #042c53;
+        --text-primary: #f0ede8;
+        --text-secondary: #b4b2a9;
+        --text-tertiary: #888780;
+        --text-info: #85b7eb;
+        --border: rgba(240,237,232,0.12);
+        --border-md: rgba(240,237,232,0.22);
+      }
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--bg);
+      border-radius: var(--radius-lg);
+      border: 0.5px solid var(--border);
+      overflow: hidden;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      gap: 4px;
+      padding: 1rem 1.5rem;
+      border-bottom: 0.5px solid var(--border);
+      flex-wrap: wrap;
+    }
+    nav a {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: var(--radius-md);
+      transition: background 0.15s;
+    }
+    nav a:hover { background: var(--bg-secondary); color: var(--text-primary); }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 3rem 2rem 2rem;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: var(--bg-info);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; font-weight: 500; color: var(--text-info);
+      margin: 0 auto 1.25rem;
+    }
+    .hero h1 { font-size: 24px; font-weight: 500; margin-bottom: 6px; }
+    .hero .subtitle { font-size: 14px; color: var(--text-secondary); margin-bottom: 1rem; }
+    .badge-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 1.25rem; }
+    .badge {
+      font-size: 12px; padding: 4px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-secondary);
+      border: 0.5px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .contact-row { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+    .contact-row a { font-size: 13px; color: var(--text-info); text-decoration: none; }
+    .contact-row a:hover { text-decoration: underline; }
+
+    /* SECTIONS */
+    .section { padding: 1.75rem 2rem; border-bottom: 0.5px solid var(--border); }
+    .section:last-child { border-bottom: none; }
+    .section-label {
+      font-size: 11px; font-weight: 500;
+      color: var(--text-tertiary);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    /* BIO */
+    .bio { font-size: 15px; color: var(--text-primary); line-height: 1.8; }
+
+    /* STATS */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .stat {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      padding: 1rem; text-align: center;
+    }
+    .stat-num { font-size: 22px; font-weight: 500; color: var(--text-primary); }
+    .stat-label { font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
+
+    /* EDUCATION */
+    .edu-card {
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 12px; margin-bottom: 10px;
+    }
+    .edu-card:last-child { margin-bottom: 0; }
+    .edu-school { font-size: 14px; font-weight: 500; }
+    .edu-degree { font-size: 13px; color: var(--text-secondary); margin-top: 3px; }
+    .edu-date { font-size: 12px; color: var(--text-tertiary); margin-top: 3px; }
+    .edu-gpa { font-size: 14px; font-weight: 500; color: var(--text-info); white-space: nowrap; }
+
+    /* PROJECTS */
+    .proj-card {
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 10px;
+    }
+    .proj-card:last-child { margin-bottom: 0; }
+    .proj-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .proj-name { font-size: 15px; font-weight: 500; }
+    .proj-tag {
+      font-size: 11px; padding: 3px 10px;
+      border-radius: var(--radius-md);
+      background: var(--bg-info); color: var(--text-info);
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .proj-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 10px; }
+    .tool-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tool-pill {
+      font-size: 11px; padding: 2px 9px;
+      border-radius: 99px;
+      border: 0.5px solid var(--border);
+      color: var(--text-tertiary);
+    }
+
+    /* EXPERIENCE */
+    .exp-item { display: flex; gap: 14px; padding: 1rem 0; border-bottom: 0.5px solid var(--border); }
+    .exp-item:first-child { padding-top: 0; }
+    .exp-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .exp-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--text-info);
+      margin-top: 6px; flex-shrink: 0;
+    }
+    .exp-company { font-size: 14px; font-weight: 500; }
+    .exp-role { font-size: 13px; color: var(--text-secondary); margin: 2px 0; }
+    .exp-date { font-size: 12px; color: var(--text-tertiary); margin-bottom: 8px; }
+    .exp-bullets { font-size: 13px; color: var(--text-secondary); line-height: 1.8; }
+
+    /* SKILLS */
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .skill-block {
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.1rem;
+    }
+    .skill-title { font-size: 13px; font-weight: 500; margin-bottom: 8px; }
+    .skill-list { font-size: 12px; color: var(--text-secondary); line-height: 2; }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 12px;
+      color: var(--text-tertiary);
+      border-top: 0.5px solid var(--border);
+    }
+    footer a { color: var(--text-info); text-decoration: none; }
+
+    @media (max-width: 540px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .skills-grid { grid-template-columns: 1fr; }
+      .edu-card { flex-direction: column; }
+      .section { padding: 1.25rem 1.25rem; }
+      .hero { padding: 2rem 1.25rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero" id="about">
+    <div class="avatar">JS</div>
+    <h1>Jane Shifani Joseph Maria Gunam</h1>
+    <p class="subtitle">Accounting Professional &nbsp;·&nbsp; MS Accounting Data Analytics &nbsp;·&nbsp; CPA Candidate (FAR)</p>
+    <div class="badge-row">
+      <span class="badge">Jersey City, NJ</span>
+      <span class="badge">3+ Years Experience</span>
+      <span class="badge">Pace University 2026</span>
+      <span class="badge">Open to Work</span>
+    </div>
+    <div class="contact-row" id="contact">
+      <a href="mailto:janeshifanij@gmail.com">janeshifanij@gmail.com</a>
+      <a href="tel:+12017448613">+1 (201) 744-8613</a>
+      <a href="https://www.linkedin.com/in/jane-shifani" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+
+  <!-- BIO -->
+  <div class="section">
+    <div class="section-label">About me</div>
+    <p class="bio">
+      Detail-oriented accounting professional with 3+ years of experience in financial reporting, account reconciliations, and month-end close processes. Currently pursuing my CPA (FAR) and an MS in Accounting Data Analytics & Technology at Pace University. Proficient in QuickBooks, Excel, Power BI, and SQL — with a track record of improving reporting accuracy, reducing close-cycle times, and driving data-driven financial decisions across public accounting and corporate environments.
+    </p>
+  </div>
+
+  <!-- STATS -->
+  <div class="section">
+    <div class="section-label">At a glance</div>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">3.72</div><div class="stat-label">MS GPA</div></div>
+      <div class="stat"><div class="stat-num">3+</div><div class="stat-label">Years exp.</div></div>
+      <div class="stat"><div class="stat-num">50+</div><div class="stat-label">AR clients</div></div>
+      <div class="stat"><div class="stat-num">80+</div><div class="stat-label">Journal entries/mo</div></div>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="section" id="education">
+    <div class="section-label">Education</div>
+    <div class="edu-card">
+      <div>
+        <div class="edu-school">Pace University, Lubin School of Business</div>
+        <div class="edu-degree">MS in Accounting Data Analytics & Technology · Concentration: Financial Analytics</div>
+        <div class="edu-date">Jan 2025 – Expected May 2026 · New York, NY</div>
+      </div>
+      <div class="edu-gpa">3.72 / 4.0</div>
+    </div>
+    <div class="edu-card">
+      <div>
+        <div class="edu-school">Manonmaniam Sundaranar University, St. Xavier's College</div>
+        <div class="edu-degree">Bachelor of Commerce (B.Com) · Accounting & Finance · First Class with Distinction</div>
+        <div class="edu-date">Jul 2018 – May 2021 · Tamil Nadu, India</div>
+      </div>
+      <div class="edu-gpa">7.7 / 10</div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="section" id="projects">
+    <div class="section-label">Academic projects</div>
+    <div class="proj-card">
+      <div class="proj-header">
+        <div class="proj-name">Debt Covenant Proximity & Earnings Management</div>
+        <span class="proj-tag">Research</span>
+      </div>
+      <p class="proj-desc">
+        Constructed three covenant proxies from WRDS Fundamentals Annual data across 240 firm-year observations. Estimated discretionary accruals using the Modified Jones Model to examine earnings management behavior near debt covenant thresholds. Conducted at Pace University as an ongoing research project.
+      </p>
+      <div class="tool-row">
+        <span class="tool-pill">WRDS</span>
+        <span class="tool-pill">Modified Jones Model</span>
+        <span class="tool-pill">SAS</span>
+        <span class="tool-pill">Excel</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-header">
+        <div class="proj-name">Comparative Financial Analysis — United Airlines vs. Competitors</div>
+        <span class="proj-tag">Analysis</span>
+      </div>
+      <p class="proj-desc">
+        Conducted a five-year financial analysis of United Airlines against industry competitors, covering off-balance sheet financing, risk assessment, and dividend forecasting. Presented findings and recommendations to faculty and peers as part of a group research project at Pace University.
+      </p>
+      <div class="tool-row">
+        <span class="tool-pill">Excel</span>
+        <span class="tool-pill">Power BI</span>
+        <span class="tool-pill">SEC Filings</span>
+        <span class="tool-pill">PowerPoint</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="section" id="experience">
+    <div class="section-label">Experience</div>
+
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <div>
+        <div class="exp-company">Sunsoft Services Inc</div>
+        <div class="exp-role">Accounting Assistant</div>
+        <div class="exp-date">December 2025 – Present · New Jersey, USA</div>
+        <div class="exp-bullets">
+          · Prepared and posted 80+ journal entries monthly with 100% general ledger accuracy<br>
+          · Reduced discrepancy resolution time by 30% through proactive bank reconciliations<br>
+          · Built Excel and Power BI dashboards improving reporting turnaround by 20%<br>
+          · Managed AR aging for a portfolio of 50+ clients in QuickBooks<br>
+          · Supported full-cycle AP processing and inter-company allocations as cross-trained backup
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <div>
+        <div class="exp-company">MCMS and Associates</div>
+        <div class="exp-role">Audit Intern → Audit Associate</div>
+        <div class="exp-date">July 2022 – June 2024 · Tamil Nadu, India</div>
+        <div class="exp-bullets">
+          · Prepared and filed income tax & GST returns for 20+ clients on time<br>
+          · Improved client reporting accuracy by 38% through variance and flux analysis<br>
+          · Assisted with EPFO registration, audit reconciliations, and schedule preparation<br>
+          · Promoted from Intern to Associate within 16 months; took on independent client management
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <div>
+        <div class="exp-company">Exodus Exports Private Limited</div>
+        <div class="exp-role">Cost and Management Accountant</div>
+        <div class="exp-date">July 2021 – June 2022 · Tamil Nadu, India</div>
+        <div class="exp-bullets">
+          · Maintained 100% GL integrity through daily transaction recording and reconciliations<br>
+          · Prepared monthly actual vs. target cost variance reports for management review<br>
+          · Processed payroll for 50+ employees with zero errors in full regulatory compliance
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="section" id="skills">
+    <div class="section-label">Skills</div>
+    <div class="skills-grid">
+      <div class="skill-block">
+        <div class="skill-title">Accounting</div>
+        <div class="skill-list">
+          General Ledger · Journal Entries<br>
+          Bank Reconciliation · AR & AP<br>
+          Month / Year-End Close<br>
+          Variance & Flux Analysis<br>
+          Payroll · GAAP · Audit Support<br>
+          Cost & Management Accounting
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-title">Technology</div>
+        <div class="skill-list">
+          QuickBooks · SAP<br>
+          IDEA Caseware<br>
+          Advanced Excel · Power BI<br>
+          Power Query · SQL · SAS<br>
+          Microsoft 365 · N8N · E-filing
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-title">Finance</div>
+        <div class="skill-list">
+          Financial Reporting<br>
+          Sales & Gross Profit Analysis<br>
+          Dividend Forecasting<br>
+          Off-Balance Sheet Financing<br>
+          Earnings Management Research<br>
+          WRDS / Academic Data Analysis
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-title">Certifications & study</div>
+        <div class="skill-list">
+          CPA Candidate (FAR)<br>
+          MS Accounting Data Analytics<br>
+          GST & Income Tax Filing<br>
+          EPFO Compliance<br>
+          Modified Jones Model<br>
+          Financial Analytics Concentration
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Built by Jane Shifani &nbsp;·&nbsp;
+    <a href="mailto:janeshifanij@gmail.com">janeshifanij@gmail.com</a> &nbsp;·&nbsp;
+    <a href="https://www.linkedin.com/in/jane-shifani" target="_blank" rel="noopener">LinkedIn</a>
+  </footer>
+
+</div>
+</body>
+</html>
